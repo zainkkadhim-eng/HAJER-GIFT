@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>1
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3a1029">
+  <title>Happy New Year, Hajer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fff0f5;
+      --muted: #e5bfce;
+      --rose: #ff9bc2;
+      --rose-dark: #db6399;
+      --cream: #3a1029;
+      --paper: #4a1835;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 32px 18px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 18%, #7c2858 0, transparent 36%),
+        radial-gradient(ellipse at 88% 82%, #682046 0, transparent 38%),
+        #210b20;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .scene {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 680px);
+      padding: clamp(28px, 7vw, 64px);
+      overflow: hidden;
+      border: 1px solid rgb(255 155 194 / 27%);
+      border-radius: 28px;
+      background: rgb(51 15 39 / 91%);
+      box-shadow: 0 24px 80px rgb(8 2 12 / 48%), 0 0 45px rgb(219 99 153 / 12%);
+      text-align: center;
+    }
+
+    .scene::before,
+    .scene::after {
+      position: absolute;
+      z-index: 0;
+      width: 170px;
+      height: 170px;
+      border: 1px solid rgb(255 155 194 / 24%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .scene::before {
+      top: -112px;
+      left: -78px;
+      box-shadow: 0 0 0 18px rgb(255 155 194 / 7%), 0 0 0 38px rgb(255 155 194 / 5%);
+    }
+
+    .scene::after {
+      right: -110px;
+      bottom: -112px;
+      box-shadow: 0 0 0 18px rgb(255 155 194 / 7%), 0 0 0 38px rgb(255 155 194 / 5%);
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .corner-moon {
+      position: fixed;
+      z-index: 3;
+      top: 22px;
+      left: 22px;
+      width: 58px;
+      height: 58px;
+      animation: moon-sun-trip 10s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px #fff2c7) drop-shadow(0 0 20px #ff83ba);
+      pointer-events: none;
+    }
+
+    .corner-moon svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .moon-shape {
+      fill: #fff0c4;
+      animation: moon-appearance 10s ease-in-out infinite;
+    }
+
+    .sun-shape {
+      fill: none;
+      stroke: #ffc0a5;
+      stroke-linecap: round;
+      stroke-width: 1.6;
+      animation: sun-appearance 10s ease-in-out infinite;
+    }
+
+    .sun-core {
+      fill: #ffc0a5;
+      stroke: none;
+    }
+
+    @keyframes moon-sun-trip {
+      0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+      25% { transform: translate(calc(100vw - 102px), 8px) rotate(12deg); }
+      75% { transform: translate(calc(100vw - 102px), -4px) rotate(0); }
+    }
+
+    @keyframes moon-appearance {
+      0%, 18%, 82%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    @keyframes sun-appearance {
+      0%, 18%, 82%, 100% { opacity: 0; }
+      25%, 75% { opacity: 1; }
+    }
+
+    .sky {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 24px;
+    }
+
+    .sun {
+      position: absolute;
+      top: 9px;
+      left: 8px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #ffc1b5;
+      box-shadow: 0 0 0 10px rgb(255 193 181 / 17%), 0 0 30px rgb(255 193 181 / 40%);
+    }
+
+    .moon {
+      position: absolute;
+      top: 28px;
+      right: 5px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #330f27;
+      box-shadow: -8px -2px 0 1px #ff9bc2, 0 0 22px rgb(255 155 194 / 45%);
+      transform: rotate(-28deg);
+    }
+
+    .star {
+      position: absolute;
+      color: var(--rose-dark);
+      font-family: Arial, sans-serif;
+    }
+
+    .star-one {
+      top: 3px;
+      right: 10px;
+      font-size: 17px;
+    }
+
+    .star-two {
+      bottom: 3px;
+      left: 2px;
+      font-size: 13px;
+    }
+
+    .star-field {
+      position: fixed;
+      z-index: 2;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .flow-star {
+      position: absolute;
+      top: var(--star-top);
+      left: -30px;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      color: #ffd8e8;
+      background: transparent;
+      box-shadow: none;
+      cursor: pointer;
+      font: 20px Georgia, serif;
+      line-height: 34px;
+      pointer-events: auto;
+      text-shadow: 0 0 8px #ff86ba, 0 0 18px #ff5eaa;
+      animation: star-drift var(--star-duration) linear var(--star-delay) infinite;
+    }
+
+    .flow-star:hover {
+      color: #fff;
+      background: transparent;
+      box-shadow: none;
+      transform: scale(1.5);
+    }
+
+    .flow-star:focus-visible {
+      outline: 2px solid #fff0f5;
+      outline-offset: 3px;
+    }
+
+    @keyframes star-drift {
+      from { transform: translate3d(0, 0, 0) rotate(0); }
+      to { transform: translate3d(calc(100vw + 60px), -18px, 0) rotate(180deg); }
+    }
+
+    .spark-burst {
+      position: fixed;
+      z-index: 5;
+      color: #ff72b6;
+      font: 44px Georgia, serif;
+      pointer-events: none;
+      text-shadow: 0 0 10px #fff0f7, 0 0 22px #ff70b9, 0 0 38px #ff3f9f;
+      animation: spark-pop 900ms ease-out forwards;
+    }
+
+    @keyframes spark-pop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(0); }
+      35% { opacity: 1; transform: translate(-50%, -65%) scale(1.7) rotate(45deg); }
+      100% { opacity: 0; transform: translate(-50%, -110%) scale(0.5) rotate(90deg); }
+    }
+
+    .music-player {
+      position: relative;
+      z-index: 4;
+      width: min(250px, calc(100vw - 36px));
+      margin: 18px auto 0;
+      overflow: hidden;
+      border: 1px solid rgb(255 155 194 / 32%);
+      border-radius: 14px;
+      background: rgb(51 15 39 / 94%);
+      box-shadow: 0 8px 28px rgb(0 0 0 / 35%);
+      backdrop-filter: blur(12px);
+    }
+
+    .deezer-player {
+      display: block;
+      width: 100%;
+      height: 130px;
+      border: 0;
+      background: #c94f88;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--rose-dark);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 10vw, 68px);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 8px;
+      color: var(--rose);
+      font-size: 0.62em;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 390px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: clamp(16px, 3vw, 19px);
+      line-height: 1.7;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: min(100%, 270px);
+      margin: 30px auto;
+      color: var(--rose);
+      font-size: 13px;
+    }
+
+    .divider::before,
+    .divider::after {
+      height: 1px;
+      flex: 1;
+      background: rgb(199 125 134 / 35%);
+      content: "";
+    }
+
+    button {
+      min-height: 50px;
+      padding: 0 25px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--rose-dark);
+      box-shadow: 0 8px 20px rgb(168 94 107 / 22%);
+      cursor: pointer;
+      font: 600 14px Arial, sans-serif;
+      letter-spacing: 0.02em;
+      transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    button:hover {
+      background: #914b59;
+      box-shadow: 0 10px 24px rgb(168 94 107 / 28%);
+      transform: translateY(-2px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #503a45;
+      outline-offset: 4px;
+    }
+
+    .letter {
+      max-width: 440px;
+      max-height: 0;
+      margin: 0 auto;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 500ms ease, opacity 400ms ease, margin 400ms ease;
+    }
+
+    .letter.is-open {
+      max-height: 260px;
+      margin-top: 28px;
+      opacity: 1;
+    }
+
+    .letter p {
+      margin: 0;
+      padding: 22px 24px;
+      border: 1px solid rgb(199 125 134 / 23%);
+      border-radius: 18px;
+      color: var(--muted);
+      background: var(--paper);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .signature {
+      display: block;
+      margin-top: 10px;
+      color: var(--rose-dark);
+      font-style: italic;
+    }
+
+    .footer {
+      margin: 32px 0 0;
+      color: #c59aaa;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .flow-star {
+        left: var(--star-left);
+        animation: none;
+      }
+
+      .corner-moon {
+        animation: none;
+        transform: none;
+      }
+
+      .moon-shape {
+        animation: none;
+        opacity: 1;
+      }
+
+      .sun-shape {
+        animation: none;
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .scene {
+        padding: 38px 24px;
+      }
+
+      .music-player {
+        width: min(250px, calc(100vw - 20px));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="star-field" id="star-field" aria-label="Moving stars; tap one to make a tiny sparkle"></div>
+  <div class="corner-moon" id="corner-moon" aria-hidden="true">
+    <svg class="moon-shape" viewBox="0 0 24 24" focusable="false">
+      <path d="M20.4 14.3A8.4 8.4 0 0 1 9.7 3.6a8.8 8.8 0 1 0 10.7 10.7Z"></path>
+    </svg>
+    <svg class="sun-shape" viewBox="0 0 24 24" focusable="false">
+      <circle class="sun-core" cx="12" cy="12" r="5"></circle>
+      <path d="M12 1.5v2.3M12 20.2v2.3M1.5 12h2.3M20.2 12h2.3M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M19.4 4.6l-1.7 1.7M6.3 17.7l-1.7 1.7"></path>
+    </svg>
+  </div>
+
+  <main class="scene">
+    <div class="content">
+      <div class="sky" aria-hidden="true">
+        <span class="sun"></span>
+        <span class="moon"></span>
+        <span class="star star-one">*</span>
+        <span class="star star-two">*</span>
+      </div>
+
+      <p class="eyebrow">A new year, a new reason to celebrate you</p>
+      <h1>Happy New Year<span>Hajer</span></h1>
+      <p class="subtitle">May this new year bring you the same warmth, laughter, and magic you bring into my life.</p>
+      <div class="divider" aria-hidden="true">with love</div>
+
+      <button id="reveal-button" type="button" aria-expanded="false" aria-controls="letter">
+        Open your little note
+      </button>
+
+      <section class="letter" id="letter" aria-live="polite">
+        <p>
+          Hajer, I made this little corner of the internet to remind you how special you are.
+          I hope it brings you a smile today and whenever you come back to it.
+          <span class="signature">With all my love</span>
+        </p>
+      </section>
+
+      <p class="footer">A small gift for someone wonderful</p>
+    </div>
+  </main>
+
+  <aside class="music-player" aria-label="Oh My Angel music player">
+    <iframe
+      class="deezer-player"
+      title="Oh My Angel by Bertha Tillman on Deezer"
+      src="https://widget.deezer.com/widget/dark/track/4008952"
+      allow="autoplay; encrypted-media; clipboard-write"
+      loading="lazy">
+    </iframe>
+  </aside>
+
+  <script>
+    const noteButton = document.querySelector("#reveal-button");
+    const letter = document.querySelector("#letter");
+    const starField = document.querySelector("#star-field");
+    const cornerMoon = document.querySelector("#corner-moon");
+
+    noteButton.addEventListener("click", () => {
+      const isOpen = noteButton.getAttribute("aria-expanded") === "true";
+      noteButton.setAttribute("aria-expanded", String(!isOpen));
+      letter.classList.toggle("is-open", !isOpen);
+      noteButton.textContent = isOpen ? "Open your little note" : "Close your little note";
+    });
+
+    function makeSpark(x, y) {
+      const spark = document.createElement("span");
+      spark.className = "spark-burst";
+      spark.setAttribute("aria-hidden", "true");
+      spark.textContent = "✦";
+      spark.style.left = `${x}px`;
+      spark.style.top = `${y}px`;
+      document.body.append(spark);
+      spark.addEventListener("animationend", () => spark.remove(), { once: true });
+    }
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.setInterval(() => {
+        const moonBounds = cornerMoon.getBoundingClientRect();
+        makeSpark(moonBounds.left + moonBounds.width * 0.85, moonBounds.top + moonBounds.height * 0.2);
+      }, 5000);
+    }
+
+    for (let index = 0; index < 22; index += 1) {
+      const star = document.createElement("button");
+      star.className = "flow-star";
+      star.type = "button";
+      star.textContent = index % 4 === 0 ? "✧" : "✦";
+      star.setAttribute("aria-label", "Make a tiny sparkle");
+      star.style.setProperty("--star-top", `${Math.random() * 94}vh`);
+      star.style.setProperty("--star-left", `${Math.random() * 94}vw`);
+      star.style.setProperty("--star-duration", `${14 + Math.random() * 20}s`);
+      star.style.setProperty("--star-delay", `${-Math.random() * 30}s`);
+      star.addEventListener("click", (event) => {
+        makeSpark(event.clientX, event.clientY);
+      });
+      starField.append(star);
+    }
+
+  </script>
+</body>
+</html>
